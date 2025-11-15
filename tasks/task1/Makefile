@@ -24,6 +24,7 @@ BINS := \
 	$(BIN_DIR)/intsimple \
 	$(BIN_DIR)/int \
 	$(BIN_DIR)/inv_s1 \
+	$(BIN_DIR)/inv_s2 \
 	$(BIN_DIR)/resmgr \
 	$(BIN_DIR)/resmgr_client
 
@@ -44,6 +45,10 @@ $(BIN_DIR)/intro: $(INTRO_SRC)/intro.c | $(BIN_DIR)
 
 # shared_mem (exclude mutex.c – for students)
 $(BIN_DIR)/nomutex: $(SHARED_SRC)/nomutex.c | $(BIN_DIR)
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS) $(LDLIBS)
+
+
+$(BIN_DIR)/mutex: $(SHARED_SRC)/mutex.c | $(BIN_DIR)
 	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS) $(LDLIBS)
 
 $(BIN_DIR)/semex: $(SHARED_SRC)/semex.c | $(BIN_DIR)
